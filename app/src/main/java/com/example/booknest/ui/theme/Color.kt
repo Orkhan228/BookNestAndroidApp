@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.Color
 val BookNestSurfaceContainer = Color(0xFFF1EDE3)
 val BookNestPrimaryContainer = Color(0xFFDFE8CE)
 val BookNestPrimary = Color(0xFF52633C)
-val BookNestOnPrimary = Color.White
+val BookNestOnPrimary = Color(0xFFFFFFFF)
 val BookNestTextSecondary = Color(0xFF64675B)
 
 val BookNestBackground = Color(0xFFFDF9F2)
