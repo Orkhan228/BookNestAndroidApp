@@ -54,11 +54,7 @@ import com.example.booknest.ui.FormatFilter
 import com.example.booknest.ui.LibrarySortOption
 import com.example.booknest.ui.StatusFilter
 import com.example.booknest.ui.Tab
-import com.example.booknest.ui.screens.BookCover
-import com.example.booknest.ui.screens.BookNestSearchBar
-import com.example.booknest.ui.screens.BookTypeProgress
-import com.example.booknest.ui.screens.FormatFilters
-import com.example.booknest.ui.screens.LibraryCollectionHeader
+import com.example.booknest.ui.screens.DiscoverScreen
 import com.example.booknest.ui.screens.LibraryScreen
 import com.example.booknest.ui.screens.StatusFilters
 import com.example.booknest.ui.theme.BookNestTheme
@@ -127,9 +123,11 @@ fun BookNestApp() {
             modifier = Modifier.fillMaxSize()
         )
         { innerPadding ->
-            LibraryScreen(modifier = Modifier
-                .padding(innerPadding)
-                .consumeWindowInsets(innerPadding))
+//            LibraryScreen(modifier = Modifier
+//                .padding(innerPadding)
+//                .consumeWindowInsets(innerPadding))
+
+            DiscoverScreen(modifier = Modifier.padding(innerPadding))
         }
     }
 

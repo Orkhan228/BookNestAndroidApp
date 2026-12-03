@@ -1,13 +1,8 @@
 package com.example.booknest.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -55,7 +50,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -73,33 +67,34 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
 import com.example.booknest.R
 import com.example.booknest.ui.BookFormat
+import com.example.booknest.ui.ButtonUiModel
 import com.example.booknest.ui.FormatFilter
 import com.example.booknest.ui.LibraryBookUiModel
 import com.example.booknest.ui.LibrarySortOption
 import com.example.booknest.ui.ReadingStatus
 import com.example.booknest.ui.StatusFilter
+import com.example.booknest.ui.components.BookCover
+import com.example.booknest.ui.components.BookNestSearchBar
+import com.example.booknest.ui.components.BookNestStateContent
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import java.util.Arrays
 import kotlin.math.roundToInt
 
 @Composable
@@ -159,7 +154,6 @@ fun LibraryScreen(
             addedAt = 1732300000000L
         )
     )
-
 
     val scrollTestBooks = remember {
         List(40) { index ->
@@ -354,55 +348,7 @@ fun LibraryScreen(
 }
 
 
-@Composable
-fun BookNestSearchBar(
-    state: TextFieldState,
-    placeholder: String,
-    onClearClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    TextField(
-        state = state,
-        lineLimits = TextFieldLineLimits.SingleLine,
-        inputTransformation = InputTransformation.maxLength(200),
-        shape = RoundedCornerShape(28.dp),
-        placeholder = {
-            Text(
-                text = placeholder
-            )
-        },
-        leadingIcon = {
-            Icon(
-                imageVector = Icons.Default.Search,
-                contentDescription = "Search",
-                modifier = Modifier
-                    .padding(start = 16.dp, end = 8.dp)
-                    .size(28.dp)
-            )
-        },
-        trailingIcon = {
-            if (state.text.isNotEmpty()) {
-                IconButton(
-                    onClick = onClearClick
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = "Clear search"
-                    )
-                }
-            }
-        },
-        colors = TextFieldDefaults.colors(
-            unfocusedIndicatorColor = Color.Transparent,
-            focusedIndicatorColor = Color.Transparent,
-            disabledIndicatorColor = Color.Transparent,
-            errorIndicatorColor = Color.Transparent,
-            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer
-        ),
-        modifier = modifier
-    )
-}
+
 
 @Composable
 fun StatusFilters(
@@ -568,74 +514,21 @@ fun LibraryEmptyState(
     modifier: Modifier = Modifier
 ) {
 
-    Column(
-        verticalArrangement = Arrangement.spacedBy(18.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier
-    ) {
-
-        Box(
-            modifier = Modifier
-                .size(100.dp)
-                .background(
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    shape = RoundedCornerShape(24.dp)
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_library_nav),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(40.dp)
-            )
-        }
-
-        Text(
-            text = "Your shelf is a fresh start.",
-            style = MaterialTheme.typography.headlineSmall,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
+    BookNestStateContent(
+        iconRes = R.drawable.ic_library_nav,
+        titleText = "Your shelf is a fresh start.",
+        descriptionText = "Add your first book manually, or find your next read in Discover.",
+        modifier = modifier,
+        iconShape = RoundedCornerShape(24.dp),
+        primaryBtn = ButtonUiModel(
+            text = "Add your first book",
+            clickHandler = addBookClick
+        ),
+        secondaryBtn = ButtonUiModel(
+            text = "Discover books",
+            clickHandler = discoverClick
         )
-
-        Text(
-            text = "Add your first book manually, or find your next read in Discover.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        Button(
-            onClick = addBookClick,
-            contentPadding = PaddingValues(horizontal = 22.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            )
-        ) {
-            Text(
-                text = "Add your first book",
-                style = MaterialTheme.typography.bodyMedium
-            )
-        }
-
-        Button(
-            onClick = discoverClick,
-            contentPadding = PaddingValues(horizontal = 22.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.primary
-            )
-        ) {
-            Text(
-                text = "Discover books",
-                style = MaterialTheme.typography.bodyMedium
-            )
-        }
-
-    }
+    )
 
 }
 
@@ -678,7 +571,9 @@ fun BookCard(
         BookCover(
             title = bookModel.title,
             coverUrl = bookModel.coverUrl,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(2f / 3f)
         )
 
         Spacer(Modifier.height(5.dp))
@@ -731,43 +626,7 @@ fun BookTitle(
 }
 
 
-@Composable
-fun BookCover(
-    title: String,
-    coverUrl: String?,
-    modifier: Modifier = Modifier
-) {
 
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .aspectRatio(2f / 3f)
-            .clip(RoundedCornerShape(5.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer) ,
-        contentAlignment = Alignment.Center
-    ) {
-
-        if (!coverUrl.isNullOrBlank()) {
-            AsyncImage(
-                model = coverUrl,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .matchParentSize()
-            )
-        } else {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(12.dp)
-            )
-        }
-    }
-
-}
 
 @Composable
 fun BookTypeProgress(
