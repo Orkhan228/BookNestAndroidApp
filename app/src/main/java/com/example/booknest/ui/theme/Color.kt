@@ -10,5 +10,7 @@ val BookNestPrimary = Color(0xFF52633C)
 val BookNestOnPrimary = Color(0xFFFFFFFF)
 val BookNestTextSecondary = Color(0xFF64675B)
 
+val BookNestSecondaryContainer = Color(0xFFD9DACE)
+
 val BookNestBackground = Color(0xFFFDF9F2)
 val BookNestTextPrimary = Color(0xFF25291F)

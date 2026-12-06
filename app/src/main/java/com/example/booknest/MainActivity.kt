@@ -4,25 +4,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -50,10 +39,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.booknest.ui.DetailsScreenUiState
 import com.example.booknest.ui.FormatFilter
 import com.example.booknest.ui.LibrarySortOption
 import com.example.booknest.ui.StatusFilter
 import com.example.booknest.ui.Tab
+import com.example.booknest.ui.screens.BookDetailsScreen
 import com.example.booknest.ui.screens.DiscoverScreen
 import com.example.booknest.ui.screens.LibraryScreen
 import com.example.booknest.ui.screens.StatusFilters
@@ -127,7 +118,16 @@ fun BookNestApp() {
 //                .padding(innerPadding)
 //                .consumeWindowInsets(innerPadding))
 
-            DiscoverScreen(modifier = Modifier.padding(innerPadding))
+//            DiscoverScreen(modifier = Modifier.padding(innerPadding))
+
+            BookDetailsScreen(
+                state = DetailsScreenUiState.NotFound,
+                onAddToLibraryClick = {},
+                onEditClick = {},
+                onBackClick = {},
+                onTryAgainClick = {},
+                modifier = Modifier.padding(innerPadding)
+            )
         }
     }
 

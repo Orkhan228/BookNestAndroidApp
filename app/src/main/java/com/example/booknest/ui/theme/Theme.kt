@@ -31,7 +31,9 @@ private val LightColorScheme = lightColorScheme(
     onBackground = BookNestTextPrimary,
 
     surface = BookNestBackground,
-    onSurface = BookNestTextPrimary
+    onSurface = BookNestTextPrimary,
+
+    secondaryContainer = BookNestSecondaryContainer,
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
