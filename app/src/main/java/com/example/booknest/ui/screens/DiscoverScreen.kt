@@ -1,14 +1,6 @@
 package com.example.booknest.ui.screens
 
-import androidx.compose.animation.core.InfiniteRepeatableSpec
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,60 +13,43 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.booknest.R
-import com.example.booknest.ui.BookFormat
 import com.example.booknest.ui.ButtonUiModel
 import com.example.booknest.ui.DiscoverBookUiModel
 import com.example.booknest.ui.DiscoverUiState
-import com.example.booknest.ui.LibraryBookUiModel
-import com.example.booknest.ui.ReadingStatus
 import com.example.booknest.ui.components.BookCover
 import com.example.booknest.ui.components.BookNestSearchBar
 import com.example.booknest.ui.components.BookNestStateContent
+import com.example.booknest.ui.components.SkeletonBlock
+import com.example.booknest.ui.components.rememberShimmerProgress
 
 @Composable
 fun DiscoverScreen(
@@ -512,56 +487,9 @@ fun DiscoverLoadingHeader(modifier: Modifier = Modifier) {
 
 }
 
-@Composable
-fun SkeletonBlock(
-    progress: State<Float>,
-    modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(5.dp)
-) {
 
-    val baseColor = MaterialTheme.colorScheme
-        .onSurface.copy(alpha = 0.12f)
 
-    val highlightColor = MaterialTheme.colorScheme
-        .onSurface.copy(alpha = 0.04f)
 
-    val colors = remember(baseColor, highlightColor) {
-        listOf(baseColor, highlightColor, baseColor)
-    }
-
-    Box(
-        modifier = modifier
-            .clip(shape)
-            .drawBehind {
-                val gradientWidth = size.width * 0.6f
-                val startX = -gradientWidth + (size.width + gradientWidth) * progress.value
-
-                val brush = Brush.linearGradient(
-                    colors = colors,
-                    start = Offset(startX, 0f),
-                    end = Offset(startX + gradientWidth, 0f)
-                )
-
-                drawRect(brush = brush)
-            }
-    )
-
-}
-
-@Composable
-fun rememberShimmerProgress(): State<Float> =
-    rememberInfiniteTransition(label = "SkeletonTransition").animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(
-                durationMillis = 1200,
-                easing = LinearEasing
-            ),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "ShimmerProgress"
-    )
 
 @Composable
 fun DiscoverErrorState(
