@@ -341,7 +341,6 @@ fun BookDetailsOverview(
     ) {
 
         BookCover(
-            title = bookInfo.title,
             coverUrl = bookInfo.coverUrl,
             modifier = Modifier.size(width = 140.dp, height = 204.dp)
         )

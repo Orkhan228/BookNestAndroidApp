@@ -29,7 +29,6 @@ import com.example.booknest.R
 
 @Composable
 fun BookCover(
-    title: String,
     coverUrl: String?,
     modifier: Modifier = Modifier
 ) {

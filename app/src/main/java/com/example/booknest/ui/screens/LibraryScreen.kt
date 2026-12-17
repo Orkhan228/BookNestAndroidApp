@@ -569,7 +569,6 @@ fun BookCard(
     ) {
 
         BookCover(
-            title = bookModel.title,
             coverUrl = bookModel.coverUrl,
             modifier = Modifier
                 .fillMaxWidth()
