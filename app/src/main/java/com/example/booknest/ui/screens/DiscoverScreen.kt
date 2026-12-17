@@ -218,7 +218,6 @@ fun DiscoverBookResultCard(
         ) {
 
             BookCover(
-                title = book.title,
                 coverUrl = book.coverUrl,
                 modifier = Modifier.size(width = 76.dp, height = 116.dp)
             )

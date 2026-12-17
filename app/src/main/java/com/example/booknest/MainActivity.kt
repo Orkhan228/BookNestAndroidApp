@@ -39,12 +39,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.booknest.ui.BookEditorData
+import com.example.booknest.ui.BookEditorMode
 import com.example.booknest.ui.DetailsScreenUiState
 import com.example.booknest.ui.FormatFilter
 import com.example.booknest.ui.LibrarySortOption
 import com.example.booknest.ui.StatusFilter
 import com.example.booknest.ui.Tab
 import com.example.booknest.ui.screens.BookDetailsScreen
+import com.example.booknest.ui.screens.BookEditorScreen
 import com.example.booknest.ui.screens.DiscoverScreen
 import com.example.booknest.ui.screens.LibraryScreen
 import com.example.booknest.ui.screens.StatusFilters
@@ -120,14 +123,22 @@ fun BookNestApp() {
 
 //            DiscoverScreen(modifier = Modifier.padding(innerPadding))
 
-            BookDetailsScreen(
-                state = DetailsScreenUiState.NotFound,
-                onAddToLibraryClick = {},
-                onEditClick = {},
-                onBackClick = {},
-                onTryAgainClick = {},
-                modifier = Modifier.padding(innerPadding)
-            )
+//            BookDetailsScreen(
+//                state = DetailsScreenUiState.NotFound,
+//                onAddToLibraryClick = {},
+//                onEditClick = {},
+//                onBackClick = {},
+//                onTryAgainClick = {},
+//                modifier = Modifier.padding(innerPadding)
+//            )
+
+//            BookEditorScreen(
+//                mode = BookEditorMode.Create,
+//                onSaveClicked = {},
+//                onBackClicked = {},
+//                onCoverPickClicked = {},
+//                modifier = Modifier.padding(innerPadding)
+//            )
         }
     }
 

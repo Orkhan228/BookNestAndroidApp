@@ -35,6 +35,7 @@ private val LightColorScheme = lightColorScheme(
 
     secondaryContainer = BookNestSecondaryContainer,
 
+    tertiary = BookNestRatingStar
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
     surface = Color(0xFFFFFBFE),
