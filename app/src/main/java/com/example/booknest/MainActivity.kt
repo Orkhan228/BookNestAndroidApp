@@ -44,12 +44,15 @@ import com.example.booknest.ui.BookEditorMode
 import com.example.booknest.ui.DetailsScreenUiState
 import com.example.booknest.ui.FormatFilter
 import com.example.booknest.ui.LibrarySortOption
+import com.example.booknest.ui.StatisticsUiModel
+import com.example.booknest.ui.StatisticsUiState
 import com.example.booknest.ui.StatusFilter
 import com.example.booknest.ui.Tab
 import com.example.booknest.ui.screens.BookDetailsScreen
 import com.example.booknest.ui.screens.BookEditorScreen
 import com.example.booknest.ui.screens.DiscoverScreen
 import com.example.booknest.ui.screens.LibraryScreen
+import com.example.booknest.ui.screens.StatisticsScreen
 import com.example.booknest.ui.screens.StatusFilters
 import com.example.booknest.ui.theme.BookNestTheme
 
@@ -139,6 +142,20 @@ fun BookNestApp() {
 //                onCoverPickClicked = {},
 //                modifier = Modifier.padding(innerPadding)
 //            )
+
+            StatisticsScreen(
+                state = StatisticsUiState.Success(
+                    StatisticsUiModel(
+                        finishedCount = 2,
+                        readingCount = 2,
+                        wantToReadCount = 2,
+                        averageReadingProgress = null
+                    )
+                ),
+                onGoToLibraryClick = {},
+                onTryAgainClick = {},
+                modifier = Modifier.padding(innerPadding)
+            )
         }
     }
 
