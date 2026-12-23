@@ -97,6 +97,14 @@ val Typography = Typography(
         fontSize = 24.sp,
         lineHeight = 31.sp,
         letterSpacing = 0.sp
+    ),
+
+    titleLarge = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Medium,
+        fontSize = 30.sp,
+        lineHeight = 39.sp,
+        letterSpacing = 0.sp
     )
 
 

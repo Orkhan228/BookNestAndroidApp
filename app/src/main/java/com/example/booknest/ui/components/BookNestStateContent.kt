@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.booknest.ui.ButtonUiModel
@@ -36,7 +37,7 @@ fun BookNestStateContent(
     iconShape: Shape = CircleShape,
     primaryBtn: ButtonUiModel? = null,
     secondaryBtn: ButtonUiModel? = null,
-    btnTextStyle: TextStyle? = null
+    btnTextStyle: TextStyle = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium)
 ) {
 
     Column(
