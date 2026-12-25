@@ -94,7 +94,7 @@ fun DiscoverScreen(
     val searchbarState = rememberTextFieldState()
 
     var uiState by remember {
-        mutableStateOf<DiscoverUiState>(DiscoverUiState.InitialEmpty)
+        mutableStateOf<DiscoverUiState>(DiscoverUiState.Results(mockBooks))
     }
 
     Column(
