@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -39,11 +40,16 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.booknest.ui.BookDetailsUiModel
 import com.example.booknest.ui.BookEditorData
 import com.example.booknest.ui.BookEditorMode
+import com.example.booknest.ui.BookFormat
+import com.example.booknest.ui.BookInfoUiModel
+import com.example.booknest.ui.BookReadingInfoUiModel
 import com.example.booknest.ui.DetailsScreenUiState
 import com.example.booknest.ui.FormatFilter
 import com.example.booknest.ui.LibrarySortOption
+import com.example.booknest.ui.ReadingStatus
 import com.example.booknest.ui.StatisticsUiModel
 import com.example.booknest.ui.StatisticsUiState
 import com.example.booknest.ui.StatusFilter
@@ -127,7 +133,23 @@ fun BookNestApp() {
 //            DiscoverScreen(modifier = Modifier.padding(innerPadding))
 
 //            BookDetailsScreen(
-//                state = DetailsScreenUiState.NotFound,
+//                state = DetailsScreenUiState.Success(
+//                    bookDetails = BookDetailsUiModel.InLibrary(
+//                        bookInfo = BookInfoUiModel(
+//                            title = "Atomic Habits",
+//                            author = "James Clear",
+//                            description = "salam",
+//                            coverUrl = "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+//                        ),
+//                        localId = 1,
+//                        remoteId = "OL17930368W",
+//                        readingInfo = BookReadingInfoUiModel(
+//                            status = ReadingStatus.Reading,
+//                            format = BookFormat.Physical,
+//                            readPages = null
+//                        )
+//                    )
+//                ),
 //                onAddToLibraryClick = {},
 //                onEditClick = {},
 //                onBackClick = {},

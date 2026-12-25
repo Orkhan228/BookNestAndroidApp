@@ -13,15 +13,29 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = BookNestBackground,
-    secondary = BookNestBackground,
-    tertiary = BookNestBackground,
-    surfaceContainer = BookNestSurfaceContainer
+    primary = BookNestDarkPrimary,
+    onPrimary = BookNestDarkOnPrimary,
+
+    primaryContainer = BookNestDarkPrimaryContainer,
+    onPrimaryContainer = BookNestDarkPrimary,
+
+    secondaryContainer = BookNestDarkSecondaryContainer,
+
+    background = BookNestDarkBackground,
+    onBackground = BookNestDarkTextPrimary,
+
+    surface = BookNestDarkBackground,
+    onSurface = BookNestDarkTextPrimary,
+    surfaceContainer = BookNestDarkSurfaceContainer,
+    onSurfaceVariant = BookNestDarkTextSecondary,
+
+    tertiary = BookNestDarkRatingStar
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = BookNestPrimary,
     onPrimary = BookNestOnPrimary,
+
     primaryContainer = BookNestPrimaryContainer,
     onPrimaryContainer = BookNestPrimary,
 
@@ -37,15 +51,6 @@ private val LightColorScheme = lightColorScheme(
     secondaryContainer = BookNestSecondaryContainer,
 
     tertiary = BookNestRatingStar
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
 )
 
 @Composable
